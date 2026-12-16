@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kumpulan Tugas Multimedia</title>
+<style>
+  :root {
+    --bg: #1b1c1f;
+    --ink: #ececec;
+    --frame: #f2b705;
+    --shadow: #000;
+    --slate: #f2b705;
+    --card: #2a2c30;
+    --muted: #9aa0a8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Bahnschrift, "Segoe UI", system-ui, sans-serif;
+    line-height: 1.5;
+  }
+  header {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 56px 24px 24px;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: clamp(2rem, 6vw, 3.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  header p { margin: 0; color: var(--muted); max-width: 52ch; }
+  .strip {
+    height: 14px;
+    margin: 24px 0 0;
+    background:
+      repeating-linear-gradient(90deg, var(--frame) 0 18px, transparent 18px 34px);
+    border-radius: 2px;
+    opacity: .9;
+  }
+  main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 20px;
+  }
+  a.card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px;
+    background: var(--card);
+    color: inherit;
+    text-decoration: none;
+    border: 3px solid var(--frame);
+    border-radius: 4px;
+    box-shadow: 6px 6px 0 var(--shadow);
+    transition: transform .12s, box-shadow .12s;
+  }
+  a.card:hover, a.card:focus-visible {
+    transform: translate(3px, 3px);
+    box-shadow: 3px 3px 0 var(--shadow);
+    outline: none;
+  }
+  a.card:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .icon {
+    font-size: 3rem;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .num {
+    align-self: flex-start;
+    background: var(--slate);
+    color: #111;
+    font-weight: 700;
+    font-size: .8rem;
+    padding: 2px 8px;
+    border-radius: 2px;
+  }
+  .name { font-size: 1.15rem; font-weight: 700; }
+  .host { font-size: .8rem; color: var(--muted); }
+  footer {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 8px 24px 48px;
+    color: var(--muted);
+    font-size: .85rem;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Kumpulan Tugas Multimedia</h1>
+  <p>Dua belas tugas dalam satu halaman. Klik kartunya untuk membuka tugasnya.</p>
+  <div class="strip" aria-hidden="true"></div>
+</header>
+
+<main id="grid"></main>
+
+<footer>
+  Tugas dijalankan dari server hosting PHP, jadi semua tugas bisa dibuka dari mana saja.
+</footer>
+
+<script>
+  const tugas = [
+    { nama: "Latihan Multimedia",   icon: "🖼️", url: "https://nanditowebuas.wuaze.com/latihan_multimedia/index.php" },
+    { nama: "Server Monitoring AI", icon: "💻", url: "https://nanditowebuas.wuaze.com/Web_AI_Server-Monitoring/index.php" },
+    { nama: "Latihan Kuis",         icon: "📝", url: "https://nanditowebuas.wuaze.com/latihan.html" },
+    { nama: "Sound to Sound",       icon: "🎵", url: "https://nanditowebuas.wuaze.com/Soundtosound/textsound.php" },
+    { nama: "Data Autobahn",        icon: "🚗", url: "https://nanditowebuas.wuaze.com/Data_Auto/Autobahn.php" },
+    { nama: "Bloody Chess",         icon: "♟️", url: "https://nanditowebuas.wuaze.com/Bloody_Chess/Chess.php" },
+    { nama: "Audio",                icon: "🎧", url: "https://nanditowebuas.wuaze.com/audio.html" },
+    { nama: "Snake",                icon: "🐍", url: "https://nanditowebuas.wuaze.com/snake.html" },
+    { nama: "Quiz",                 icon: "❓", url: "https://nanditowebuas.wuaze.com/quiz.html" },
+    { nama: "Ditto To Tetris",      icon: "🎮", url: "https://nanditowebuas.wuaze.com/dittotetris.html" },
+    { nama: "Library Multimedia",   icon: "🎬", url: "https://nanditowebuas.wuaze.com/library_multimedia/library_multimedia/login.php" },
+    { nama: "Jejak Sejarah Kini",   icon: "🔍", url: "https://jejak-sejarah-kini.base44.app/" }
+  ];
+
+  const grid = document.getElementById("grid");
+  tugas.forEach((t, i) => {
+    const a = document.createElement("a");
+    a.className = "card";
+    a.href = t.url;
+    a.innerHTML =
+      '<span class="num">Tugas ' + (i + 1) + '</span>' +
+      '<span class="icon" aria-hidden="true">' + t.icon + '</span>' +
+      '<span class="name">' + t.nama + '</span>' +
+      '<span class="host">' + new URL(t.url, location.href).host + '</span>';
+    grid.appendChild(a);
+  });
+</script>
+</body>
+</html>
